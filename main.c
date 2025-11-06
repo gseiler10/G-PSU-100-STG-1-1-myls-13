@@ -5,7 +5,7 @@
 ** main
 */
 
-#include "my.h"
+#include "./include/my.h"
 
 int main(int ac, char **av)
 {
@@ -21,6 +21,11 @@ int main(int ac, char **av)
                 else if (av[i][j] == 't') flags.t = true;
                 else if (av[i][j] == 'a') flags.a = true;
                 else if (av[i][j] == 'd') flags.d = true;
+                else {
+                    my_putstr("my_ls: option invalide : -");
+                    my_putchar(av[i][j]);
+                    my_putstr("\n");
+                }
                 j++;
             }
         }

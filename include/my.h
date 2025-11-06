@@ -42,7 +42,6 @@ void print_octal(va_list, const char *);
 void print_pointer(va_list, const char *);
 void print_float(va_list, const char *);
 void print_percent(va_list, const char *);
-void my_ls(char *path, int show_all);
 int get_flags(int ac, char **av);
 
 typedef struct {
@@ -53,22 +52,14 @@ typedef struct {
     bool d;
 } flags_t;
 
+void my_ls(flags_t *flags);
+void print_basic(flags_t *flags);
+void print_error(const char *msg);
 
-typedef struct {
-    char flag;
-    void (func)(flags_t );
-} flag_table_t;
-
-
-void my_ls(flags_tflags);
-const flag_table_t get_flag_table(void);
-
-void flag_l(flags_tflags);
-void flag_R(flags_t flags);
-void flag_t(flags_tflags);
-void flag_a(flags_t flags);
-void flag_d(flags_tflags);
-
-void print_files_basic(void);
+void flag_l(flags_t *flags);
+void flag_R(flags_t *flags);
+// void flag_t(flags_t *flags);
+void flag_a(flags_t *flags);
+void flag_d(flags_t *flags);
 
 #endif

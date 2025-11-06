@@ -5,12 +5,30 @@
 ** flag_a
 */
 
-#include "my.h"
+#include "../include/my.h"
 
-void flag_d(flags_t *flags)
+static void print_entry(struct dirent *entry, flags_t *flags)
 {
-    (void)flags;
-    char path[1024];
-    getcwd(path, sizeof(path));
-    printf("%s\n", path);
+    struct stat st;
+    if (flags->l) {
+        if (stat(entry->d_name, &st) == -1) {
+            print_error(entry->d_name);
+            return;
+        }
+        my_put_nbr((int)st.st_size);
+        char *t = ctime(&st.st_mtime);
+        if (t) { t[strlen(t)-1] = '\0'; my_putstr(t); }
+    }
+    my_putstr(entry->d_name);
+}
+
+void flag_a(flags_t *flags)
+{
+    DIR *dir = opendir(".");
+    struct dirent *entry;
+    if (!dir) { print_error("opendir"); return; }
+    while ((entry = readdir(dir)) != NULL)
+        print_entry(entry, flags);
+    closedir(dir);
+    my_putchar('\n');
 }

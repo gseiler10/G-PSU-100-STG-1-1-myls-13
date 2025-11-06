@@ -6,35 +6,37 @@
 ##
 
 SRC =   my_ls.c \
-        main.c \
+        main.c  \
+	src/utils.c \
         src/flag_l.c \
         src/flag_a.c \
         src/flag_R.c \
-        src/flag_t.c \
-        src/flag_d.c \
+	lib/my/my_putchar.c \
+	lib/my/my_putstr.c \
+	lib/my/my_put_nbr.c \
+	lib/my/my_strlen.c \
+        src/flag_d.c
 
-OBJ =   $(SRC:.c=.o)
+OBJ = $(SRC:.c=.o)
 
-NAME =  my_ls
+NAME = my_ls
+
+CC = gcc
 
 LIB_DIR = lib/my
 LIB = $(LIB_DIR)/libmy.a
 
-all: $(LIB) $(NAME)
-
-$(LIB):
-        $(MAKE) -C $(LIB_DIR)
+all: $(NAME)
 
 $(NAME): $(OBJ)
-        epiclang $(OBJ) -o $(NAME) lib/libmy.a
+	$(MAKE) -C $(LIB_DIR)
+	$(CC) $(OBJ) -o $(NAME) $(LIB)
 clean:
-        rm -f $(OBJ)
-        $(MAKE) -C $(LIB_DIR) clean
+	rm -f $(OBJ)
 
 fclean: clean
-        rm -f $(NAME)
-        $(MAKE) -C $(LIB_DIR) fclean
-        rm -f lib/libmy.a
+	rm -f $(NAME)
+	$(MAKE) -C $(LIB_DIR) fclean
 
 re: fclean all
 
