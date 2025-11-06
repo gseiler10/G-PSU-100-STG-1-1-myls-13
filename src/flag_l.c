@@ -46,7 +46,6 @@ static void print_file_info(const char *name, flags_t *flags)
     my_putchar('\n');
     print_time(st.st_mtime);
     my_putstr(name);
-    my_putchar('\n');
 
     if (flags->R)
         my_putstr("\n");
