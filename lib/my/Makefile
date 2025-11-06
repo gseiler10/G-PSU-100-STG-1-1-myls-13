@@ -49,7 +49,7 @@ compilation: $(OBJ)
 	ar rc libmy.a $(OBJ)
 
 clean:
-	rm $(OBJ)
+	rm -f $(OBJ)
 
 fclean:	clean
 	rm -f libmy.a
