@@ -20,6 +20,7 @@ static void print_entry(struct dirent *entry, flags_t *flags)
         if (t) { t[strlen(t)-1] = '\0'; my_putstr(t); }
     }
     my_putstr(entry->d_name);
+    my_putstr("  ");
 }
 
 void flag_a(flags_t *flags)

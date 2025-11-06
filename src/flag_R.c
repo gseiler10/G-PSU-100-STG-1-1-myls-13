@@ -23,9 +23,8 @@ static void print_directory(const char *path, flags_t *flags)
     my_putstr(":\n");
 
     while ((entry = readdir(dir)) != NULL) {
-        if (!flags->a && entry->d_name[0] == '.')
-            continue;
-        my_putstr(entry->d_name);
+        if (flags->a && entry->d_name[0] != '.')
+            my_putstr(entry->d_name);
     }
     my_putchar('\n');
     rewinddir(dir);

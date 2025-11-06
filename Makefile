@@ -7,14 +7,14 @@
 
 SRC =   my_ls.c \
         main.c  \
-	src/utils.c \
+		src/utils.c \
         src/flag_l.c \
         src/flag_a.c \
         src/flag_R.c \
-	lib/my/my_putchar.c \
-	lib/my/my_putstr.c \
-	lib/my/my_put_nbr.c \
-	lib/my/my_strlen.c \
+		lib/my/my_putchar.c \
+		lib/my/my_putstr.c \
+		lib/my/my_put_nbr.c \
+		lib/my/my_strlen.c \
         src/flag_d.c
 
 OBJ = $(SRC:.c=.o)
