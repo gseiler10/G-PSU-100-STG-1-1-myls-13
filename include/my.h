@@ -7,16 +7,16 @@
 
 #ifndef MY_H_
     #define MY_H_
-
-#include <stdbool.h>
-#include <dirent.h>
-#include <sys/stat.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <string.h>
-#include <time.h>
-
+    #include <stdbool.h>
+    #include <dirent.h>
+    #include <sys/stat.h>
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    #include <string.h>
+    #include <time.h>
+    #include <pwd.h>
+    #include <grp.h>
 
 int my_printf(const char *format, ...);
 int my_strlen(const char *str);
@@ -46,7 +46,6 @@ int get_flags(int ac, char **av);
 
 typedef struct {
     bool l;
-    bool R;
     bool t;
     bool a;
     bool d;
@@ -57,9 +56,8 @@ void print_basic(flags_t *flags);
 void print_error(const char *msg);
 
 void flag_l(flags_t *flags);
-void flag_R(flags_t *flags);
-// void flag_t(flags_t *flags);
 void flag_a(flags_t *flags);
 void flag_d(flags_t *flags);
+
 
 #endif

@@ -1,11 +1,12 @@
 /*
 ** EPITECH PROJECT, 2025
-** my_ls
+** G-PSU-100-STG-1-1-myls-13
 ** File description:
-** flag_l
+** flag_l.c
 */
 
 #include "../include/my.h"
+#include <pwd.h>
 
 static void print_permissions(mode_t mode)
 {
@@ -43,12 +44,10 @@ static void print_file_info(const char *name, flags_t *flags)
         return;
     print_permissions(st.st_mode);
     my_put_nbr(st.st_size);
-    my_putchar('\n');
+    my_putchar(' ');
     print_time(st.st_mtime);
     my_putstr(name);
-
-    if (flags->R)
-        my_putstr("\n");
+    my_putchar('\n');
 }
 
 void flag_l(flags_t *flags)
@@ -60,7 +59,7 @@ void flag_l(flags_t *flags)
         perror("Erreur");
         return;
     }
-    while ((entry = readdir(dir)) != NULL) {
+    for ((entry = readdir(dir)); entry != NULL; entry = readdir(dir)){
         if (!flags->a && entry->d_name[0] == '.')
             continue;
         print_file_info(entry->d_name, flags);
