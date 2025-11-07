@@ -35,6 +35,7 @@ static void iterate_and_print(DIR *dir, flags_t *flags)
             continue;
         }
         my_putstr(entry->d_name);
+        my_putchar(' ');
     }
 }
 
