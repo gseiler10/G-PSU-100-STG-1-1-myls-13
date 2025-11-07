@@ -25,6 +25,7 @@ static DIR *open_current_dir(void)
 static void iterate_and_print(DIR *dir, flags_t *flags)
 {
     struct dirent *entry = NULL;
+    int count = 0;
 
     for (;;) {
         entry = readdir(dir);
@@ -34,8 +35,14 @@ static void iterate_and_print(DIR *dir, flags_t *flags)
         if (!flags->a && entry->d_name[0] == '.') {
             continue;
         }
-        my_putstr(entry->d_name);
-        my_putchar(' ');
+        if (count == 1) {
+            my_putchar(' ');
+            my_putstr(entry->d_name);
+        }
+        if (count == 0) {
+            my_putstr(entry->d_name);
+            count = 1;
+        }
     }
 }
 
