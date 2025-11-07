@@ -20,7 +20,7 @@ static void print_entry(struct dirent *entry, flags_t *flags)
         my_put_nbr((int)st.st_size);
         t = ctime(&st.st_mtime);
         if (t) {
-            t[strlen(t) - 1] = '\0';
+            t[my_strlen(t) - 1] = '\0';
             my_putstr(t);
         }
     }

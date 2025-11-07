@@ -13,8 +13,7 @@ SRC =   my_ls.c \
 		lib/my/my_putchar.c \
 		lib/my/my_putstr.c \
 		lib/my/my_put_nbr.c \
-		lib/my/my_strlen.c \
-        src/flag_d.c
+		lib/my/my_strlen.c
 
 OBJ = $(SRC:.c=.o)
 

@@ -13,8 +13,6 @@ void my_ls(flags_t *flags)
         flag_l(flags);
     if (flags->a)
         flag_a(flags);
-    if (flags->d)
-        flag_d(flags);
-    if (!flags->l && !flags->a && !flags->d)
+    if (!flags->l && !flags->a)
         print_basic(flags);
 }
